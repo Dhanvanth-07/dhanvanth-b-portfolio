@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-void: #05070e;
+  --bg-navy: #0a0f1e;
+  --accent-blue: #38bdf8;
+  --accent-purple: #a855f7;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-void);
+  color: #f8fafc;
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-void);
+  overflow-x: hidden;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #05070e;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.4), rgba(168, 85, 247, 0.4));
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.7), rgba(168, 85, 247, 0.7));
+}
+
+/* Futuristic glassmorphism & gradient border utilities */
+.glass-card {
+  background: linear-gradient(155deg, rgba(15, 22, 41, 0.76), rgba(7, 11, 22, 0.88));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  box-shadow: 0 22px 50px -24px rgba(2, 6, 23, 0.85);
+}
+
+.glass-card-hover {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(56, 189, 248, 0.38);
+  box-shadow: 0 20px 45px -20px rgba(56, 189, 248, 0.25),
+    0 12px 30px -20px rgba(168, 85, 247, 0.24);
+}
+
+.gradient-text {
+  background: linear-gradient(120deg, #f8fafc 0%, #38bdf8 48%, #c084fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cyber-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(168, 85, 247, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Hide default cursor only when custom pointer rig is active on fine pointer devices */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button {
+    cursor: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
